@@ -1,0 +1,25 @@
+# Block direct access sa sensitive files
+<FilesMatch "\.(sql|md|log)$">
+    Require all denied
+</FilesMatch>
+
+# Block config.php at auth.php
+<Files "config.php">
+    Require all denied
+</Files>
+<Files "auth.php">
+    Require all denied
+</Files>
+
+# Block access sa secret folder mula sa labas (optional, extra layer)
+# (pero kailangan pa rin ng login para sa inbox.php)
+
+# Disable directory listing
+Options -Indexes
+
+# Security headers
+<IfModule mod_headers.c>
+    Header set X-Robots-Tag "noindex, nofollow, noarchive"
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "DENY"
+</IfModule>
